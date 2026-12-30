@@ -11,6 +11,15 @@ PRODUCT_PACKAGES += \
     SystemUIClocks-NumOverlap \
     SystemUIClocks-Weather
 
+# Fonts
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*.ttf,vendor/evolution/fonts,$(TARGET_COPY_OUT_PRODUCT)/fonts) \
+    vendor/evolution/fonts/fonts_customization.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization.xml
+
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -external/google-fonts/google-sans-flex \
+    -packages/overlays/Lineage/fonts/etc
+
 # Platform apps
 PRODUCT_PACKAGES += \
     SettingsGoogle \
