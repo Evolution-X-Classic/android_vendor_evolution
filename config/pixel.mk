@@ -32,3 +32,13 @@ PRODUCT_PACKAGE_OVERLAYS += \
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
     vendor/unbundled_google/packages/SettingsGoogle/overlay/no-rro \
     vendor/unbundled_google/packages/SystemUIGoogle/overlay/no-rro
+
+# Sounds
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,vendor/evolution/audio,$(TARGET_COPY_OUT_PRODUCT)/media/audio) \
+    $(call find-copy-subdir-files,*,vendor/evolution/vibration,$(TARGET_COPY_OUT_PRODUCT)/media/vibration)
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.config.alarm_alert?=Fresh_morning.ogg \
+    ro.config.notification_sound?=Kernel.ogg \
+    ro.config.ringtone?=The_next_adventure.ogg
