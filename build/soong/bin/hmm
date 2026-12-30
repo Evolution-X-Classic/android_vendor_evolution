@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: The Evolution X Project
+# SPDX-License-Identifier: Apache-2.0
+
+source $ANDROID_BUILD_TOP/vendor/lineage/build/soong/bin/hmm
+
+function __print_evolution_functions_help() {
+    __print_lineage_functions_help | sed \
+        -e 's/^Additional LineageOS functions:/Additional Evolution X functions:/' \
+        -e 's/mka bacon/mka evolution/'
+}
